@@ -190,3 +190,54 @@ footer {
         padding: 20px;
     }
 }
+
+/* Theme toggle button */
+#theme-toggle {
+    width: auto;
+    border: 1px solid white;
+}
+
+/* Dark mode colors */
+body.dark-mode {
+    color-scheme: dark;
+    background-color: #121820;
+    color: #e5e7eb;
+}
+
+.dark-mode header {
+    background-color: #18283d;
+}
+
+.dark-mode section {
+    background-color: #1e293b;
+}
+
+.dark-mode h2,
+.dark-mode #repo-list a {
+    color: #93c5fd;
+}
+
+.dark-mode #projects > div,
+.dark-mode #repo-list > div {
+    border-color: #475569;
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode #github-projects select {
+    background-color: #111827;
+    color: #e5e7eb;
+    border-color: #64748b;
+}
+
+.dark-mode button {
+    background-color: #315780;
+}
+
+.dark-mode button:hover {
+    background-color: #254568;
+}
+
+.dark-mode #github-projects select:focus {
+    outline-color: #93c5fd;
+}

@@ -1,3 +1,29 @@
+// Manage the website theme
+const themeToggle = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+// Apply the selected theme
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-mode", isDark);
+    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+}
+
+// Restore the saved theme or use the system preference
+if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme === "dark");
+} else {
+    applyTheme(prefersDark);
+}
+
+// Switch themes and save the preference
+themeToggle.addEventListener("click", function () {
+    const isDark = !document.body.classList.contains("dark-mode");
+
+    applyTheme(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+
 //Display a greeting based on the current time
 const greeting = document.getElementById("greeting");
 const hour = new Date().getHours(); //Get the current hour
