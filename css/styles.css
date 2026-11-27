@@ -1,0 +1,192 @@
+/* Include padding in element size */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background-color: #1f3a5f;
+    color: white;
+    padding: 30px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+/* Arrange navigation links using flexbox */
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Center the main content */
+main {
+    width: 80%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f3a5f;
+}
+
+.tagline {
+    font-weight: bold;
+}
+
+#projects > div {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 6px;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Highlight project cards when hovered */
+#projects > div:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#interests ul {
+    padding-left: 20px;
+}
+
+/* Stack form fields vertically */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+input,
+textarea {
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+button {
+    width: 100px;
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #1f3a5f;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #162a45;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Keep project images responsive */
+#projects img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Style repository filter and sort controls */
+#github-projects select {
+    padding: 8px 12px;
+    margin: 5px 15px 15px 5px;
+    font: inherit;
+    font-size: 14px;
+    color: #1f3a5f;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#github-projects select:focus {
+    outline: 2px solid #1f3a5f;
+    outline-offset: 2px;
+}
+
+/* Display repositories as a simple list */
+#repo-list > div {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#repo-list a {
+    color: #1f3a5f;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#repo-list a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet layout */
+@media (max-width: 768px) {
+    main {
+        width: 90%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 20px;
+    }
+}

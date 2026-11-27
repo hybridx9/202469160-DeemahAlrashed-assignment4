@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS file -->
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Deemah Alrashed - Portfolio</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Deemah Alrashed</h1>
+
+        <nav>
+            <!-- Main navigation -->
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#interests">Interests</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Greeting updated with JavaScript -->
+        <p id="greeting"></p>
+        <section id="about">
+            <h2>About Me</h2>
+            <p class="tagline">Computer Science Student</p>
+            <p>
+                I am a computer science student at KFUPM interested in software engineering and web development.
+                I am also passionate about learning new technologies and solving problems.
+            </p>
+        
+            <!-- Additional information shown when the button is clicked -->
+            <p id="more-info" hidden>
+                I enjoy exploring different areas of computer science and improving my programming skills.
+                My goal is to gain more experience in software development and work on projects that solve real problems.
+            </p>
+        
+            <button type="button" id="toggle-info">Show More</button>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div>
+                <!-- Project image -->
+                <img src="assets/images/smart-mailbox.jpeg" alt="Smart Mailbox project" width="890" height="519" loading="lazy">
+                <h3>Smart Mailbox</h3>
+                <p>A smart mailbox system to provide order tracking and management to prevent logistical issues.</p>
+            </div>
+
+            <div>
+                <!-- Project image -->
+                <img src="assets/images/company-waste.jpeg" alt="Company Waste Thrift project" width="900" height="600" loading="lazy">
+                <h3>Company Waste Thrift</h3>
+                <p>A waste exchange system for companies to sell their excess waste, and buy from other companies at lower costs.</p>
+            </div>
+        </section>
+        
+        <!-- Display public repositories from GitHub -->
+        <section id="github-projects">
+            <h2>My GitHub Repositories</h2>
+            <label for="repo-filter">Filter by language:</label>
+            <select id="repo-filter">
+                <option value="all">All Repositories</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="other">Other Languages</option>
+            </select>
+            
+            <label for="repo-sort">Sort by name:</label>
+            <select id="repo-sort">
+                <option value="az">A–Z</option>
+                <option value="za">Z–A</option>
+            </select>
+            <div id="repo-list"></div>
+            <p id="repo-message" role="status"></p>
+        </section>
+
+        <section id="interests">
+            <h2>Interests</h2>
+            <ul>
+                <li>Software Engineering</li>
+                <li>Web Development</li>
+                <li>Cybersecurity</li>
+                <li>Mathematics</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <!-- Contact form -->
+            <form id="contact-form" novalidate>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+            <!-- Display contact form feedback -->
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Deemah Alrashed</p>
+    </footer>
+
+    <!-- JavaScript file -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
