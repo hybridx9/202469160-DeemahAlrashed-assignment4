@@ -24,11 +24,11 @@ themeToggle.addEventListener("click", function () {
     localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
-//Display a greeting based on the current time
+// Display a greeting based on the current time
 const greeting = document.getElementById("greeting");
-const hour = new Date().getHours(); //Get the current hour
+const hour = new Date().getHours(); // Get the current hour
 
-//Change greeting based on time
+// Change greeting based on time
 if (hour < 12) {
     greeting.textContent = "Good morning!";
 } else if (hour < 18) {
@@ -37,16 +37,18 @@ if (hour < 12) {
     greeting.textContent = "Good evening!";
 }
 
-//Show or hide additional information
+// Show or hide additional information
 const toggleButton = document.getElementById("toggle-info");
 const moreInfo = document.getElementById("more-info");
 
 toggleButton.addEventListener("click", function () {
     if (moreInfo.hidden) {
         moreInfo.hidden = false;
+        toggleButton.setAttribute("aria-expanded", "true");
         toggleButton.textContent = "Show Less";
     } else {
         moreInfo.hidden = true;
+        toggleButton.setAttribute("aria-expanded", "false");
         toggleButton.textContent = "Show More";
     }
 });
