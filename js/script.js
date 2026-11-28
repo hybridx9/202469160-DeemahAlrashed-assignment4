@@ -81,6 +81,7 @@ const repoMessage = document.getElementById("repo-message");
 
 const repoFilter = document.getElementById("repo-filter");
 const repoSort = document.getElementById("repo-sort");
+const repoSearch = document.getElementById("repo-search");
 let repositories = [];
 
 // Restore saved filter and sort preferences
@@ -91,6 +92,7 @@ repoSort.value = localStorage.getItem("repoSort") || "az";
 function displayRepositories() {
     const selectedFilter = repoFilter.value;
     const selectedSort = repoSort.value;
+    const searchTerm = repoSearch.value.trim().toLowerCase();
 
     let displayedRepos = repositories.filter(function (repo) {
         if (selectedFilter === "all") {
@@ -100,6 +102,11 @@ function displayRepositories() {
         } else {
             return repo.language !== "JavaScript";
         }
+    });
+
+    // Search repositories by name
+    displayedRepos = displayedRepos.filter(function (repo) {
+        return repo.name.toLowerCase().includes(searchTerm);
     });
 
     displayedRepos.sort(function (a, b) {
@@ -126,7 +133,7 @@ function displayRepositories() {
     });
 
     if (displayedRepos.length === 0) {
-        repoMessage.textContent = "No repositories match this filter.";
+        repoMessage.textContent = "No repositories match your search or filter.";
     } else {
         repoMessage.textContent = "";
     }
@@ -160,5 +167,10 @@ repoFilter.addEventListener("change", function () {
 
 repoSort.addEventListener("change", function () {
     localStorage.setItem("repoSort", repoSort.value);
+    displayRepositories();
+});
+
+// Update the repository list when the visitor types
+repoSearch.addEventListener("input", function () {
     displayRepositories();
 });

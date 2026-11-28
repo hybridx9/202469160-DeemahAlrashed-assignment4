@@ -241,3 +241,11 @@ body.dark-mode {
 .dark-mode #github-projects select:focus {
     outline-color: #93c5fd;
 }
+
+/* Repository search field */
+#repo-search {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 5px 0 15px;
+}
