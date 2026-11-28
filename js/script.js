@@ -82,6 +82,7 @@ const repoMessage = document.getElementById("repo-message");
 const repoFilter = document.getElementById("repo-filter");
 const repoSort = document.getElementById("repo-sort");
 const repoSearch = document.getElementById("repo-search");
+const repoRetry = document.getElementById("repo-retry");
 let repositories = [];
 
 // Restore saved filter and sort preferences
@@ -141,6 +142,13 @@ function displayRepositories() {
 
 async function loadRepositories() {
     repoMessage.textContent = "Loading repositories...";
+    repoList.innerHTML = "";
+    repoRetry.hidden = true;
+
+    // Disable controls until repositories are loaded
+    repoSearch.disabled = true;
+    repoFilter.disabled = true;
+    repoSort.disabled = true;
 
     try {
         const response = await fetch("https://api.github.com/users/hybridx9/repos");
@@ -151,9 +159,14 @@ async function loadRepositories() {
 
         repositories = await response.json();
 
+        repoSearch.disabled = false;
+        repoFilter.disabled = false;
+        repoSort.disabled = false;
+
         displayRepositories();
     } catch (error) {
-        repoMessage.textContent = "Unable to load repositories. Please try again later.";
+        repoMessage.textContent = "Unable to load repositories. Please try again.";
+        repoRetry.hidden = false;
     }
 }
 
@@ -173,4 +186,9 @@ repoSort.addEventListener("change", function () {
 // Update the repository list when the visitor types
 repoSearch.addEventListener("input", function () {
     displayRepositories();
+});
+
+// Retry loading repositories after a failed request
+repoRetry.addEventListener("click", function () {
+    loadRepositories();
 });
