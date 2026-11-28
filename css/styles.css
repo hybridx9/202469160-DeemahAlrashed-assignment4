@@ -256,3 +256,51 @@ body.dark-mode {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Refine section appearance */
+section {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Improve keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #1f3a5f;
+    outline-offset: 3px;
+}
+
+.dark-mode :focus-visible {
+    outline-color: #93c5fd;
+}
+
+header :focus-visible {
+    outline-color: white;
+}
+
+/* Contact form feedback colors */
+#form-message.error {
+    color: #b91c1c;
+}
+
+#form-message.success {
+    color: #166534;
+}
+
+.dark-mode #form-message.error {
+    color: #fca5a5;
+}
+
+.dark-mode #form-message.success {
+    color: #86efac;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    button,
+    #projects > div {
+        transition: none;
+    }
+}
